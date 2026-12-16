@@ -1,6 +1,7 @@
 /*
  * 参加申請データの読み込み
  * Googleフォームの回答シートを「ウェブに公開（CSV）」したURLから読み込みます。
+ * sheetCsvUrl は配列でもよく、複数のシート（移行分と新しいフォームの回答など）を順につなげて扱います。
  * 見出し行の文字で列を判別します:
  *   名前 / ハンドル        → 申請者名
  *   曲（曲名・曲1 など）    → 曲名（左から順に1曲目, 2曲目…）
@@ -65,12 +66,12 @@ window.loadEntries = (() => {
 
   return () => {
     if (cache) return cache;
-    const url = window.EVENT_CONFIG.sheetCsvUrl;
-    const remote = url
-      ? fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now())
-          .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
-          .then((t) => toEntries(parseCsv(t)))
-      : Promise.resolve([]);
+    const urls = [].concat(window.EVENT_CONFIG.sheetCsvUrl || []).filter(Boolean);
+    const remote = Promise.all(urls.map((url) =>
+      fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now())
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then((t) => toEntries(parseCsv(t)))
+    )).then((lists) => lists.flat());
     cache = remote.then((list) => ({ ok: true, entries: [...list, ...manualEntries()] }))
       .catch(() => ({ ok: false, entries: manualEntries() }));
     return cache;
