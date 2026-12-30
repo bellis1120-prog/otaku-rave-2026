@@ -18,7 +18,9 @@
   const blank = () => ({ name: "", cells: null, issuedAt: null, marks: Array(25).fill(false), bingos: 0 });
   let state;
   try { state = { ...blank(), ...JSON.parse(localStorage.getItem(STORE_KEY)) }; } catch { state = blank(); }
+  let demo = false; // DEMO 中のカードは保存しない（本番のカードに影響させない）
   const save = () => {
+    if (demo) return;
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch { /* 保存できなくても動作は継続 */ }
   };
 
@@ -109,11 +111,8 @@
     $("player-view").hidden = true;
     $("player").value = state.name;
     updateIssuer();
-    // 発行開始時刻をまたいだら自動で切り替え
-    if (!isOpen()) {
-      const timer = setInterval(() => { if (isOpen()) { clearInterval(timer); updateIssuer(); } }, 10000);
-    }
     if (animeOk) {
+      anime.remove(preview.children);
       anime({ targets: preview.children, opacity: [0.25, 1], scale: [0.9, 1], delay: anime.stagger(60, { grid: [5, 5], from: "center" }), direction: "alternate", loop: true, duration: 900, easing: "easeInOutSine" });
     }
   };
@@ -122,10 +121,10 @@
   const grid = $("grid");
 
   const renderPlay = (intro) => {
-    if (intro && animeOk) anime.remove(preview.children);
+    if (animeOk) anime.remove(preview.children);
     $("issuer").hidden = true;
     $("player-view").hidden = false;
-    $("player-label").textContent = `PLAYER: ${state.name}`;
+    $("player-label").textContent = demo ? "DEMO CARD" : `PLAYER: ${state.name}`;
     const d = new Date(state.issuedAt);
     $("issued-at").textContent = isNaN(d) ? "" : `発行 ${fmt(d)}`;
     grid.innerHTML = state.cells
@@ -214,6 +213,45 @@
   };
   $("burst-close").addEventListener("click", () => $("burst").classList.remove("show"));
 
-  if (Array.isArray(state.cells) && state.cells.length === 25) renderPlay(false);
-  else renderIssuer();
+  const renderCurrent = () => {
+    if (Array.isArray(state.cells) && state.cells.length === 25) renderPlay(false);
+    else renderIssuer();
+  };
+
+  /* ---------- DEMO（発行開始前だけ） ---------- */
+  let real = null; // DEMO 中に退避しておく本番の状態
+  const endDemo = () => {
+    if (!demo) return;
+    state = real;
+    demo = false;
+    $("burst").classList.remove("show");
+    $("demo-reset").disabled = true;
+    renderCurrent();
+  };
+  const demoBar = $("demo-bar"); // 古い HTML がキャッシュに残っている端末には無い
+  if (demoBar) {
+    demoBar.hidden = !C.cardDemo || isOpen();
+    $("demo-start").addEventListener("click", () => {
+      if (isOpen() || !enoughSongs()) return;
+      if (!demo) real = state;
+      demo = true;
+      state = { ...blank(), cells: pickCells(), issuedAt: new Date().toISOString() };
+      $("demo-reset").disabled = false;
+      renderPlay(true);
+    });
+    $("demo-reset").addEventListener("click", endDemo);
+  }
+
+  renderCurrent();
+
+  // 発行開始時刻をまたいだら、DEMO を終えて発行できる状態に自動で切り替え
+  if (!isOpen()) {
+    const timer = setInterval(() => {
+      if (!isOpen()) return;
+      clearInterval(timer);
+      endDemo();
+      if (demoBar) demoBar.hidden = true;
+      updateIssuer();
+    }, 1000);
+  }
 })();
