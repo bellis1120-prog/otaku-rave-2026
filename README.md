@@ -20,6 +20,7 @@ https://bellis1120-prog.github.io/otaku-rave-2026/
 - `centerSong` … ビンゴカードの真ん中に必ず置く共通曲
 - `bingoSongs` … ビンゴ対応曲。空にすると申請シートの曲からカードを作る
 - `cardOpenAt` … ビンゴカードの発行開始時刻
+- `cardDemo` … true の間、発行開始前だけカード画面に DEMO / RESET ボタンを出す
 - `sheetCsvUrl` … 参加者一覧の読み込み元（下記）
 - `songs` … フォーム以外で受け付けた曲や、25 曲に満たない場合の補充曲を手動で追加
 

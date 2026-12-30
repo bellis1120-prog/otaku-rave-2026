@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2026123101">
+  <link rel="stylesheet" href="css/style.css?v=2026123102">
 </head>
 <body>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -43,6 +43,15 @@
       <div class="container bingo-wrap">
         <div class="browser-warn" id="browser-warn" role="alert" hidden></div>
         <p class="storage-note">※ カードはこのスマホのブラウザに保存されます。<b>シークレット（プライベート）モード</b>ではタブを閉じるとカードが消えるので、通常モードで開いてください。</p>
+
+        <!-- DEMO（発行開始前だけ表示。config.js の cardDemo） -->
+        <div class="demo-bar" id="demo-bar" hidden>
+          <p>お試し用です。デモのカードは保存されず、本番では使えません。</p>
+          <div class="demo-buttons">
+            <button class="btn" type="button" id="demo-start">DEMO</button>
+            <button class="btn ghost" type="button" id="demo-reset" disabled>RESET</button>
+          </div>
+        </div>
 
         <!-- 発行モード -->
         <div id="issuer">
@@ -108,10 +117,10 @@
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
-  <script src="js/config.js?v=2026123101"></script>
-  <script src="js/entries.js?v=2026123101"></script>
-  <script src="js/main.js?v=2026123101"></script>
-  <script src="js/browser-check.js?v=2026123101"></script>
-  <script src="js/bingo.js?v=2026123101"></script>
+  <script src="js/config.js?v=2026123102"></script>
+  <script src="js/entries.js?v=2026123102"></script>
+  <script src="js/main.js?v=2026123102"></script>
+  <script src="js/browser-check.js?v=2026123102"></script>
+  <script src="js/bingo.js?v=2026123102"></script>
 </body>
 </html>
