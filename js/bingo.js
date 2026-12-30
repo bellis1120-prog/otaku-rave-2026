@@ -1,6 +1,6 @@
 (() => {
   const C = window.EVENT_CONFIG;
-  const STORE_KEY = "uchikai-card-v3";
+  const STORE_KEY = "uchikai-card-v4";
   const animeOk = typeof window.anime === "function" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const LINES = [
@@ -26,14 +26,18 @@
   const openAt = new Date(C.cardOpenAt || C.start);
   const isOpen = () => Date.now() >= openAt.getTime();
 
-  // 真ん中のマスは全員共通の曲（config の centerSong）。残り24マスを申請曲からランダムに埋める
+  // 真ん中のマスは全員共通の曲（config の centerSong）。残り24マスを対応曲からランダムに埋める
   const CENTER = 12;
   const center = C.centerSong && C.centerSong.title ? C.centerSong : null;
   const randomCount = center ? 24 : 25;
 
-  // 申請曲を曲名で重複排除してカードの元にする（共通曲は除く）
+  // カードの元になる曲。config の bingoSongs（確定した対応曲）を使い、空なら申請シートの曲を使う
+  const fixed = C.bingoSongs || [];
+  const source = fixed.length ? Promise.resolve({ ok: true, entries: [{ songs: fixed }] }) : window.loadEntries();
+
+  // 曲名で重複排除する（共通曲は除く）
   let pool = null;
-  window.loadEntries().then(({ ok, entries }) => {
+  source.then(({ ok, entries }) => {
     const seen = new Set();
     pool = [];
     if (center) seen.add(norm(center.title));

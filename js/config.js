@@ -56,7 +56,54 @@ window.EVENT_CONFIG = {
   // ビンゴカードの真ん中に必ず置く共通曲（申請曲と同じ曲でも重複しない）。null なら25マスすべてランダム
   centerSong: { title: "stone cold", artist: "FictionJunction" },
 
-  // ビンゴカードの発行開始時刻（申請曲からランダムに25曲を選んで発行）。空なら start と同じ
+  /*
+   * ビンゴ対応曲（2026/12/31 確定、音源を用意できた40曲）。カードはこの中からだけ作る。
+   * 曲名・アーティスト名は正式表記。空の配列にすると、申請シートの曲からカードを作る
+   */
+  bingoSongs: [
+    { title: "stone cold", artist: "FictionJunction" },
+    { title: "BRAVE BLADE!", artist: "桜川めぐ" },
+    { title: "FATE 〜on the way〜", artist: "MAI&AMI" },
+    { title: "Errand", artist: "飛蘭" },
+    { title: "夢のつぼみ", artist: "水瀬いのり" },
+    { title: "純・アモーレ・愛", artist: "紫京院ひびき（CV.斎賀みつき）" },
+    { title: "スタージェット!", artist: "せな・りえ・みき・かな from AIKATSU☆STARS!" },
+    { title: "Little Match Girl", artist: "如月千早（CV.今井麻美）、萩原雪歩（CV.浅倉杏美）" },
+    { title: "追想のディスペア", artist: "いとうかなこ" },
+    { title: "Scarlet Ballet", artist: "May'n" },
+    { title: "あんりある♡パラダイス", artist: "栗林みな実" },
+    { title: "Overdrive", artist: "原田ひとみ" },
+    { title: "カラフル", artist: "麻倉もも" },
+    { title: "ゆめいろ学院校歌", artist: "every♥ing!" },
+    { title: "Wonder Wind", artist: "ELISA" },
+    { title: "LIVE for LIFE 〜狼たちの夜〜", artist: "愛美" },
+    { title: "STRAIGHT JET", artist: "栗林みな実" },
+    { title: "とってもサファリ", artist: "アース・スター ドリーム" },
+    { title: "風の声を聴きながら", artist: "三月のパンタシア" },
+    { title: "Stella-rium", artist: "鹿乃" },
+    { title: "愛され損ない", artist: "マリークラウン" },
+    { title: "ハートウェーブ", artist: "響ミソラ（CV.福圓美里）" },
+    { title: "ラブリー☆えんじぇる!!", artist: "ave;new" },
+    { title: "夢想歌", artist: "Suara" },
+    { title: "サウンドスケープ", artist: "TRUE" },
+    { title: "ZONE//ALONE", artist: "茅原実里" },
+    { title: "輝く世界の魔法", artist: "神崎蘭子、アナスタシア、高垣楓、輿水幸子、渋谷凛" },
+    { title: "さぁ", artist: "SURFACE" },
+    { title: "僕の太陽", artist: "AKB48" },
+    { title: "今日に恋色", artist: "May'n" },
+    { title: "silky heart", artist: "堀江由衣" },
+    { title: "アルティメット☆MAGIC", artist: "i☆Ris" },
+    { title: "拡張プレイス", artist: "Zwei" },
+    { title: "courage", artist: "戸松遥" },
+    { title: "masterpiece", artist: "川田まみ" },
+    { title: "Rat A Tat!!!", artist: "MILLIONSTARS" },
+    { title: "ココロノツバサ", artist: "南春香（佐藤利奈）、南夏奈（井上麻里奈）、南千秋（茅原実里）" },
+    { title: "やわじゃないDID!!-Catch me! To LOVEる-", artist: "Ray" },
+    { title: "Golden Time", artist: "堀江由衣" },
+    { title: "ハートの確率", artist: "blue drops（吉田仁美 & イカロス（CV.早見沙織））" },
+  ],
+
+  // ビンゴカードの発行開始時刻（対応曲からランダムに選んで発行）。空なら start と同じ
   cardOpenAt: "2026-12-31T12:00:00+09:00",
 
   /*
